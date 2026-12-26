@@ -1,5 +1,13 @@
 # Solarpunk
 
+> **Archived, 2026-12-26 (SP-057).** Solarpunk was built as a working demonstration for a role at a solar operator;
+> the role went elsewhere, and the project now stands as a finished portfolio piece. Nothing more is planned. Start
+> with [DEMO.md](DEMO.md)'s "The ISO walk": one ISO 55001 requirement walked from its clause to a timed failed check,
+> the fault it raised, a named engineer's ticket refused closure without a root cause and again without proof, and the
+> same check passing after the fix, every link a stored record. How it was built and checked is in
+> [docs/journal/](docs/journal/INDEX.md) (J-141 to J-160 for the walk, with its three independent dry runs) and the
+> decisions in [theGhost.md](theGhost.md).
+
 A quality harness for utility-scale solar operations and maintenance: synthetic SCADA telemetry, a KPI engine (availability, performance ratio, energy yield, MTBF/MTTR) whose every number has a hand-checkable example, a CMMS-style work-order ledger with root-cause codes, and a clause register tracing each ISO 9001 and ISO 55000 requirement to the test that holds it.
 
 Solarpunk models a solar site the way its operator sees it: a fleet of assets (the site, inverters, strings,
@@ -10,7 +18,7 @@ green when its last run passed, yellow when a remote test failed, red while it c
 It is written in Python's standard library alone, with a native tkinter window on Windows and Linux, and nothing
 installed for the product itself. The tests are the audit: every KPI has a worked example in its contract held as a
 golden, the first four (SOL-07 to SOL-10) are also recomputed by a blind mirror written by an agent that never saw the
-code, every product line is mutation-tested nightly, and `scripts/clauses.py` reports which ISO clause each test holds.
+code, every product line was mutation-tested nightly until the archive (SP-012, paused 2026-12-26), and `scripts/clauses.py` reports which ISO clause each test holds.
 
 ## Commands
 

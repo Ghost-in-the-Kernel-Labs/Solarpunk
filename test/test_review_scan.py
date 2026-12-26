@@ -199,3 +199,15 @@ class TheInput(unittest.TestCase):
         self.assertEqual(printed.getvalue(), "review scan: no hits\n")
         self.assertEqual((work / "r" / "listing.txt").read_text(), "no links or special files\n")
         self.assertIn("+x = 2", (work / "r" / "package.diff").read_text())
+
+    def test_a_link_a_guarded_tar_saved_as_a_file_is_still_listed(self) -> None:
+        """A cloud machine's tar wrapper saves an outward link as a plain file holding its target and says so on
+        stderr; the file is flagged as the link it was, by tar's message, on any machine."""
+        into = scratch() / "new"
+        (into / "package").mkdir(parents=True)
+        (into / "package" / ".npmrc").write_text("/home/x/.npmrc")
+        (into / "package" / "a.js").write_text("x = 1\n")
+        stderr = 'tar: some links in this archive could lead outside the folder\ntar: saved as a file: ".npmrc"\n'
+        self.assertEqual(review_scan.saved_links(stderr, into, "new"),
+                         ["link: new/package/.npmrc -> /home/x/.npmrc (saved as a file by tar)"])
+        self.assertEqual(review_scan.saved_links("", into, "new"), [])

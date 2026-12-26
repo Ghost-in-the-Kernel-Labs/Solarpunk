@@ -94,18 +94,38 @@ def unzip(archive: Path, into: Path, side: str) -> list[str]:
 
 def unpack(archive: Path, into: Path, side: str) -> list[str]:
     """One archive into a new folder: a zip by unzip(), anything else by tar with TAR_FLAGS; returns what the zip
-    flagged (tar's links stay on disk for specials() to list). A tar that exits non-zero refuses with its first line."""
+    flagged, or the links a guarded tar saved as files (saved_links); tar's own links stay on disk for specials() to
+    list. A tar that exits non-zero refuses with its first line."""
     into.mkdir(parents=True)
     if zipfile.is_zipfile(archive):
         return unzip(archive, into, side)
     done = subprocess.run(["tar", "-xf", str(archive.resolve()), "-C", str(into), *TAR_FLAGS], capture_output=True, text=True)
     if done.returncode != 0:
         raise Refused(f"refused: tar could not unpack {archive.name}: {(done.stderr.strip().splitlines() or ['exit ' + str(done.returncode)])[0]}")
-    return []
+    return saved_links(done.stderr, into, side)
+
+
+SAVED_AS_FILE = re.compile(r'saved as a file: "([^"]+)"')
+SAVED_TARGET_BYTES = 4096
+
+
+def saved_links(stderr: str, into: Path, side: str) -> list[str]:
+    """The links a guarded tar saved as plain files holding their targets (a cloud machine's tar wrapper keeps every
+    link inside its folder that way, so specials() never sees a link): each named file is flagged as the link it was,
+    tar's stderr 'saved as a file: ".npmrc"' giving "link: new/package/.npmrc -> /home/x/.npmrc (saved as a file by
+    tar)". The file holds only the target's text, read up to 4 KiB; nothing it points at is opened."""
+    names = set(SAVED_AS_FILE.findall(stderr))
+    found = []
+    for folder, _, files in os.walk(into):
+        for name in sorted(set(files) & names):
+            path = Path(folder) / name
+            target = path.read_bytes()[:SAVED_TARGET_BYTES].decode(errors="replace").strip()
+            found.append(f"link: {side}/{path.relative_to(into).as_posix()} -> {target} (saved as a file by tar)")
+    return sorted(found)
 
 
 def prepare(old: Path, new: Path, folder: Path) -> list[str]:
-    """The review folder made (new or empty, outside the repository) with old/ and new/ unpacked; what the zips flagged."""
+    """The review folder made (new or empty, outside the repository) with old/ and new/ unpacked; what the unpacking flagged."""
     refuse_inside_repository(folder)
     if folder.exists() and any(folder.iterdir()):
         raise Refused(f"refused: {folder} is not empty; make a new one with mktemp -d")
