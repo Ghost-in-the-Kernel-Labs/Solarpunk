@@ -1007,3 +1007,13 @@ The core decisions above are inherited (Core C-001 to C-040); this project's beg
 - **Status:** in force
 - **See also:** SP-055, SP-053, SP-047
 - **subject:** demo
+
+### SP-057: Solarpunk is archived as a portfolio piece
+- **Decision:** Solarpunk moves from active demo to archived portfolio piece. No item is planned; `TODO.md` is kept as the plan stood, its open items not to be started without Ghost's word. The README opens with the archive's status and points a reader to DEMO.md's ISO walk, the journal and the decisions. The "For Ghost" questions are closed as not needed. The nightly mutation run stays paused (J-161).
+- **Why:** Ghost, 2026-12-26: "Solar punk failed to land the solv energy job and its moved from active demo to archived portfolio piece." A repository read by a stranger should say at once that it is finished, what it shows, and where to look, and should not read as interrupted work.
+- **Supersedes:** none; SP-016's direction and the roadmap's later phases rest, unbuilt.
+- **Held by:** `README.md`, `docs/HANDOFF.md` ("Archived"), `TODO.md`'s head.
+- **Source:** Ghost, in chat, 2026-12-26.
+- **Status:** in force
+- **See also:** SP-016, SP-052, SP-053, SP-012
+- **subject:** roadmap

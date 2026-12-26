@@ -2,6 +2,22 @@
 
 Read `CLAUDE.md` first, then this. `TODO.md` is the chain in order; `docs/DONE.md` is what is finished.
 
+## Archived (2026-12-26, SP-057)
+
+**Solarpunk is archived as a portfolio piece: Ghost, 2026-12-26, "Solar punk failed to land the solv energy job and
+its moved from active demo to archived portfolio piece."** No item is planned. `TODO.md` stays as the plan stood, for
+a reader to see where the work would have gone; its open items, Phase 13's last (13.8's parts 4 and 5, 13.9 to 13.11,
+13.28) and Phases 14 to 22, are not to be started without Ghost's word. The "For Ghost" list below is closed by the
+archive: every question in it stands answered "not needed". The nightly mutation run is paused (J-161). The last
+landing passed the fast checks on `main`; the fast loop runs green from a fresh clone (`scripts/fast.sh`).
+
+What to show: DEMO.md's "The ISO walk" (13.14 to 13.27, SP-052 to SP-056, J-141 to J-160), dry-run three times by an
+independent read-only agent, the third with no blocker; the KPI engine's hand-checked examples (`docs/CONTRACT.md`);
+the clause register (`docs/CLAUSE-REGISTER.md`, `python3 -I scripts/clauses.py`).
+
+If it is ever woken: read this file's sections below as they stood on 2026-11-25, turn the mutation run back on
+(J-161), and start from 13.8's part 4.
+
 ## Start here (2026-11-21, the session that landed 13.5 to 13.7)
 
 **The demo's ISO walk is ready (13.14 to 13.27, SP-052 to SP-056; J-141 to J-160): DEMO.md's "The ISO walk", dry-run
@@ -89,6 +105,11 @@ branch, never landing on `main`. The task was created with no repository source 
 first run (the night of 2026-11-18) is the trial of whether a fresh session can reach the repository: read its report
 before trusting the schedule. Ghost changes or stops it in claude.ai's scheduled tasks.
 
+**On hiatus since 2026-12-26 (Ghost's word: "Put all solarpunk scheduled mutation runs on hiatus"; J-161).** The task
+is paused, not deleted: its prompt and run history are kept, and it fires no more until Ghost turns it back on (in
+claude.ai's scheduled tasks, or by asking a session to). It was Solarpunk's only scheduled mutation run. While it rests,
+mutation runs only by hand (`stacks/python/mutate.sh`); the tune-up pass's full gate does not run it.
+
 ## Settled by Ghost (2026-11-17, in chat)
 
 Python stack, prefix SP, floor mid; the five-lane shape of Phase 1 and the seven modules (SP-003); SQLite from the
@@ -101,6 +122,8 @@ ISO 9001 and ISO 55000 coverage from the test suite as one report; an asset's lo
 email on the asset, a mailer to those engineers on degradation, and the Save/Cancel engineer-assignment window.
 
 ## For Ghost: waiting on you
+
+Closed by the archive (SP-057, 2026-12-26): nothing below waits on Ghost any more; kept as it stood.
 
 - Run the demo on Windows once before the meeting (DEMO.md). If `tkinter` is missing there, python.org's installer with
   "tcl/tk and IDLE" ticked is the fix; nothing else is installed for the product.

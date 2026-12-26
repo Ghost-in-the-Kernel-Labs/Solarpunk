@@ -1,5 +1,8 @@
 # TODO: the open items, in order
 
+**Archived, 2026-12-26 (SP-057):** this chain is kept as the plan stood; none of its open items is to be started
+without Ghost's word (`docs/HANDOFF.md`, "Archived").
+
 The roadmap as a chain: items are done in this order, never out of it, and an item that cannot be
 done as written stops the chain and goes to Ghost (C-016). Each item's plan is its step in
 `docs/ROADMAP.md` §6, by the same number; its check is copied here. A done item moves to

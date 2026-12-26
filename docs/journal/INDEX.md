@@ -164,3 +164,5 @@ Written from `docs/journal/` by `scripts/journal_index.py`; do not edit by hand.
 | J-158 | 13.25: one name, one check | feature | `J-100-199.md` |
 | J-159 | 13.26: the close follows its proof | feature | `J-100-199.md` |
 | J-160 | 13.27: the third dry run, no blocker | measurement | `J-100-199.md` |
+| J-161 | The nightly mutation run on hiatus | direction | `J-100-199.md` |
+| J-162 | Solarpunk archived as a portfolio piece; the review scan and a guarded tar | direction | `J-100-199.md` |
