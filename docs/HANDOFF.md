@@ -89,6 +89,11 @@ branch, never landing on `main`. The task was created with no repository source 
 first run (the night of 2026-11-18) is the trial of whether a fresh session can reach the repository: read its report
 before trusting the schedule. Ghost changes or stops it in claude.ai's scheduled tasks.
 
+**On hiatus since 2026-12-26 (Ghost's word: "Put all solarpunk scheduled mutation runs on hiatus"; J-161).** The task
+is paused, not deleted: its prompt and run history are kept, and it fires no more until Ghost turns it back on (in
+claude.ai's scheduled tasks, or by asking a session to). It was Solarpunk's only scheduled mutation run. While it rests,
+mutation runs only by hand (`stacks/python/mutate.sh`); the tune-up pass's full gate does not run it.
+
 ## Settled by Ghost (2026-11-17, in chat)
 
 Python stack, prefix SP, floor mid; the five-lane shape of Phase 1 and the seven modules (SP-003); SQLite from the
